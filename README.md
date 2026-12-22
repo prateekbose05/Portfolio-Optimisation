@@ -58,11 +58,13 @@ python run_analysis.py --cost-bps 25
 python3 run.py
 ```
 
-Type any tickers in the sidebar and explore the frontier, allocations, backtest and trading-cost study live. `run.py` starts Streamlit with one setting that stops a pyarrow crash on macOS; `streamlit run app.py` works too where that crash does not occur.
+Type any tickers and a date range in the sidebar and explore the frontier, allocations, backtest and trading-cost study live. `run.py` starts Streamlit with one setting that stops a pyarrow crash on macOS; `streamlit run app.py` works too where that crash does not occur.
 
 ![Streamlit app: efficient frontier](docs/screenshots/streamlit_frontier.png)
 
 ![Streamlit app: out-of-sample backtest](docs/screenshots/streamlit_backtest.png)
+
+![Streamlit app: rebalancing and trading costs](docs/screenshots/streamlit_costs.png)
 
 ### Tests
 

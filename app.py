@@ -27,6 +27,8 @@ with st.sidebar:
     tickers_text = st.text_input("Tickers (comma-separated, ASX needs .AX)",
                                  "CBA.AX, MQG.AX, NAB.AX, XRO.AX, BHP.AX")
     start = st.date_input("Start date", pd.Timestamp("2020-01-01"))
+    end = st.date_input("End date", pd.Timestamp.today().normalize(),
+                        help="Prices up to, not including, this date. Defaults to today.")
     benchmark = st.text_input("Benchmark index", "^AXJO")
     risk_free = st.number_input("Risk-free rate (annual)", 0.0, 0.15, 0.0435, 0.0025,
                                 format="%.4f", help="Default: RBA cash rate.")
@@ -38,12 +40,12 @@ with st.sidebar:
 
 
 @st.cache_data(show_spinner="Fetching live prices...")
-def load_prices(tickers: tuple[str, ...], start: str, benchmark: str):
-    prices = fetch_prices(list(tickers), start)
+def load_prices(tickers: tuple[str, ...], start: str, end: str, benchmark: str):
+    prices = fetch_prices(list(tickers), start, end)
     benchmark_prices = None
     if benchmark:
         try:
-            benchmark_prices = fetch_prices([benchmark, tickers[0]], start)[benchmark]
+            benchmark_prices = fetch_prices([benchmark, tickers[0]], start, end)[benchmark]
         except (ValueError, KeyError):
             st.warning(f"Benchmark {benchmark} unavailable; running without it.")
     return prices, benchmark_prices
@@ -54,9 +56,12 @@ if run:
     if len(tickers) < 2:
         st.error("Enter at least two tickers.")
         st.stop()
+    if end <= start:
+        st.error("End date must be after the start date.")
+        st.stop()
 
     try:
-        prices, benchmark_prices = load_prices(tickers, str(start), benchmark.strip())
+        prices, benchmark_prices = load_prices(tickers, str(start), str(end), benchmark.strip())
     except ValueError as exc:
         st.error(str(exc))
         st.stop()
