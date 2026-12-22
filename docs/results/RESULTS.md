@@ -33,7 +33,7 @@ The analytical (SLSQP) optimum had a Sharpe ratio of 0.4914 against 0.4862 for t
 
 ## Out-of-sample backtest
 
-Weights were fitted on the training window only, then held fixed (buy and hold) through the unseen test window, with no trading costs.
+Weights were fitted on the training window only, then held at those target weights through the unseen test window, as if rebalanced back to target every day at no cost.
 
 Weights held in the backtest (fitted on the training window, so they differ from the full-history optimum above):
 

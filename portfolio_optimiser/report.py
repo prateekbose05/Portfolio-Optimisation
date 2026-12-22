@@ -156,8 +156,9 @@ def build_report(context: dict) -> str:
         "",
         "## Out-of-sample backtest",
         "",
-        "Weights were fitted on the training window only, then held fixed (buy and hold) "
-        "through the unseen test window, with no trading costs.",
+        "Weights were fitted on the training window only, then held at those target "
+        "weights through the unseen test window, as if rebalanced back to target every "
+        "day at no cost.",
         "",
         *_backtest_weights(context),
         _format_summary(summary).to_markdown(),

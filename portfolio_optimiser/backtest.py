@@ -17,7 +17,7 @@ from .optimisation import max_sharpe_weights, min_volatility_weights
 
 def run_backtest(prices: pd.DataFrame, risk_free: float, split: float = 0.7,
                  benchmark_prices: pd.Series | None = None) -> dict:
-    """Train on the first `split` of history, evaluate buy-and-hold weights on the rest."""
+    """Train on the first `split` of history, evaluate those fixed target weights on the rest."""
     train, test = train_test_split(prices, split)
 
     mean_returns, cov_matrix = annualised_inputs(log_returns(train))
